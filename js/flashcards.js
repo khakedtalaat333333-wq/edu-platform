@@ -42,5 +42,37 @@ const Flashcards = {
     const deck = this.decks[sid];
     deck.i = (deck.i + n + deck.cards.length) % deck.cards.length;
     this.show(sid);
+  },
+  openCustom(cards) {
+    location.hash = '#/flashcards';
+    setTimeout(() => {
+      const deck = { cards, i: 0 };
+      this._custom = deck;
+      const area = document.getElementById('flashArea');
+      if (!area) return;
+      const c = deck.cards[deck.i % deck.cards.length];
+      area.innerHTML = `
+        <h2 class="section-title">🤖 بطاقات مولّدة بالذكاء الاصطناعي</h2>
+        <div class="flash-wrap mt">
+          <div class="flash" onclick="this.classList.toggle('flipped')">
+            <div class="face front">❓ ${esc(c.f)}<br><br><small>اضغط لقلب البطاقة</small></div>
+            <div class="face back">✅ ${esc(c.b)}</div>
+          </div>
+          <div class="flash-nav">
+            <button class="btn ghost" onclick="Flashcards.customMove(-1)">السابقة</button>
+            <span class="muted">${(deck.i % deck.cards.length) + 1} / ${deck.cards.length}</span>
+            <button class="btn" onclick="Flashcards.customMove(1)">التالية</button>
+          </div>
+        </div>`;
+    }, 60);
+  },
+  customMove(n) {
+    const deck = this._custom;
+    deck.i = (deck.i + n + deck.cards.length) % deck.cards.length;
+    const c = deck.cards[deck.i % deck.cards.length];
+    document.getElementById('flashArea').querySelector('.flash').innerHTML = `
+      <div class="face front">❓ ${esc(c.f)}<br><br><small>اضغط لقلب البطاقة</small></div>
+      <div class="face back">✅ ${esc(c.b)}</div>`;
+    document.getElementById('flashArea').querySelector('.muted').textContent = `${(deck.i % deck.cards.length) + 1} / ${deck.cards.length}`;
   }
 };

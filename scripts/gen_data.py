@@ -5,7 +5,7 @@ import json, math, os, random, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from curriculum import CURRICULUM
 
-Q_PER_LESSON = 200
+Q_PER_LESSON = 320
 G = 9.8
 AR_NUMS = ["أولًا", "ثانيًا", "ثالثًا", "رابعًا"]
 
@@ -674,10 +674,10 @@ def main():
             subj_units.append({"title": u['title'], "lessons": lessons_out})
         with open(os.path.join(out_dir, 'lessons', f"{sid}.json"), 'w', encoding='utf-8') as fh:
             json.dump({"id": sid, "name": s['name'], "icon": s['icon'], "image": s['image'],
-                       "color": s['color'], "track": s['track'], "desc": s['desc'],
+                       "color": s['color'], "track": s['track'], "cat": s.get('cat', ''), "desc": s['desc'],
                        "units": subj_units}, fh, ensure_ascii=False)
         index.append({"id": sid, "name": s['name'], "icon": s['icon'], "image": s['image'],
-                      "color": s['color'], "track": s['track'], "desc": s['desc'],
+                      "color": s['color'], "track": s['track'], "cat": s.get('cat', ''), "desc": s['desc'],
                       "questions": s_count,
                       "units": [{"title": ou['title'],
                                  "lessons": [{"id": le['id'], "title": le['title'],

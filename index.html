@@ -1,35 +1,42 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>منصة الثانوية العامة — علمي علوم + علمي رياضة</title>
-<meta name="description" content="منصة تعليمية شاملة لطلاب الثانوية العامة: شرح لكل درس، فيديوهات يوتيوب، بنك أسئلة ضخم، امتحانات تجريبية، بطاقات مراجعة، وتتبع تقدمك.">
+<title>بكالوريا مصر — منصة الصف الثاني الثانوي</title>
+<meta name="description" content="منصة تعليمية متكاملة لطلاب الصف الثاني الثانوي بنظام البكالوريا المصرية: العربية، الإنجليزية، التاريخ الوطني، البرمجة والذكاء الاصطناعي — شرح لكل درس، فيديوهات يوتيوب، بنك أسئلة ضخم، وامتحانات شاملة.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<div class="bg-glow" aria-hidden="true"></div>
 <header class="topbar">
-  <a class="brand" href="#/">🎓 منصة الثانوية</a>
+  <a class="brand" href="#/"><span class="brand-mark">🎓</span><span class="brand-text">بكالوريا <b>مصر</b></span></a>
   <div class="searchbox">
+    <span class="search-icon">🔍</span>
     <input id="globalSearch" type="search" placeholder="ابحث عن درس، مادة، أو معلومة..." autocomplete="off">
   </div>
   <nav class="nav">
     <a href="#/" data-nav="home">الرئيسية</a>
-    <a href="#/exam" data-nav="exam">امتحان تجريبي</a>
+    <a href="#/exam" data-nav="exam">الامتحانات</a>
     <a href="#/dashboard" data-nav="dashboard">تقدمي</a>
     <a href="#/flashcards" data-nav="flashcards">بطاقات</a>
     <a href="#/playground" data-nav="playground">ساحة الكود</a>
-    <button id="themeBtn" title="تبديل الوضع">🌙</button>
+    <button id="themeBtn" title="تبديل الوضع">☀️</button>
   </nav>
 </header>
 <div id="searchResults" class="search-results hidden"></div>
 <main id="app"></main>
 <footer class="footer">
-  <p>🎓 منصة الثانوية العامة — علمي علوم + علمي رياضة + البرمجة والذكاء الاصطناعي</p>
-  <p>14,400 سؤال • 72 درس • 9 مواد • شرح وفيديوهات لكل درس</p>
+  <div class="footer-brand">🎓 بكالوريا مصر</div>
+  <p class="footer-links">
+    <a href="#/">الرئيسية</a> • <a href="#/exam">الامتحانات</a> • <a href="#/dashboard">تقدمي</a> • <a href="#/flashcards">بطاقات المراجعة</a>
+  </p>
+  <p class="footer-stats">31,360 سؤال • 98 درسًا • 4 مواد • مساعد ذكاء اصطناعي • منهج البكالوريا الرسمي</p>
+  <p class="footer-note">العربية • الإنجليزية • التاريخ الوطني • البرمجة والذكاء الاصطناعي</p>
 </footer>
 <script src="js/store.js"></script>
 <script src="js/quiz.js"></script>
@@ -37,6 +44,7 @@
 <script src="js/dashboard.js"></script>
 <script src="js/flashcards.js"></script>
 <script src="js/playground.js"></script>
+<script src="js/ai.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

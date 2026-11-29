@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7c2d12"/>
+      <stop offset=".5" stop-color="#92400e"/>
+      <stop offset="1" stop-color="#b45309"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fde68a"/>
+      <stop offset="1" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <g opacity=".18" stroke="#fde68a" stroke-width="1.5" fill="none">
+    <path d="M0 340 Q160 300 320 340 T640 340"/>
+    <path d="M0 360 Q160 320 320 360 T640 360"/>
+    <path d="M0 380 Q160 340 320 380 T640 380"/>
+  </g>
+  <g fill="url(#gold)">
+    <path d="M150 250 L170 170 L200 150 L230 170 L250 250 Z" opacity=".9"/>
+    <rect x="140" y="250" width="120" height="18" rx="4"/>
+    <path d="M255 250 L272 185 L300 168 L328 185 L345 250 Z" opacity=".75"/>
+    <rect x="247" y="250" width="106" height="18" rx="4"/>
+    <path d="M360 250 L378 190 L402 175 L426 190 L444 250 Z" opacity=".6"/>
+    <rect x="352" y="250" width="100" height="18" rx="4"/>
+  </g>
+  <circle cx="320" cy="95" r="46" fill="none" stroke="#fde68a" stroke-width="3" opacity=".8"/>
+  <path d="M320 62 L331 84 L355 84 L336 99 L344 122 L320 107 L296 122 L304 99 L285 84 L309 84 Z" fill="#fde68a"/>
+  <g font-family="Arial, sans-serif" font-weight="bold" text-anchor="middle">
+    <text x="320" y="200" font-size="40" fill="#fffbeb">التاريخ الوطني</text>
+    <text x="320" y="238" font-size="19" fill="#fde68a">قصة الدولة الحديثة • ثورة 1919 • القضية الفلسطينية</text>
+  </g>
+  <g stroke="#fde68a" stroke-width="2" opacity=".55" fill="none">
+    <path d="M90 110 h80 M90 110 v14 M550 110 h-80 M550 110 v14"/>
+    <circle cx="90" cy="110" r="4" fill="#fde68a" stroke="none"/>
+    <circle cx="550" cy="110" r="4" fill="#fde68a" stroke="none"/>
+  </g>
+</svg>
