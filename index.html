@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منصة الثانوية العامة — علمي علوم + علمي رياضة</title>
+<meta name="description" content="منصة تعليمية شاملة لطلاب الثانوية العامة: شرح لكل درس، فيديوهات يوتيوب، بنك أسئلة ضخم، امتحانات تجريبية، بطاقات مراجعة، وتتبع تقدمك.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#/">🎓 منصة الثانوية</a>
+  <div class="searchbox">
+    <input id="globalSearch" type="search" placeholder="ابحث عن درس، مادة، أو معلومة..." autocomplete="off">
+  </div>
+  <nav class="nav">
+    <a href="#/" data-nav="home">الرئيسية</a>
+    <a href="#/exam" data-nav="exam">امتحان تجريبي</a>
+    <a href="#/dashboard" data-nav="dashboard">تقدمي</a>
+    <a href="#/flashcards" data-nav="flashcards">بطاقات</a>
+    <a href="#/playground" data-nav="playground">ساحة الكود</a>
+    <button id="themeBtn" title="تبديل الوضع">🌙</button>
+  </nav>
+</header>
+<div id="searchResults" class="search-results hidden"></div>
+<main id="app"></main>
+<footer class="footer">
+  <p>🎓 منصة الثانوية العامة — علمي علوم + علمي رياضة + البرمجة والذكاء الاصطناعي</p>
+  <p>14,400 سؤال • 72 درس • 9 مواد • شرح وفيديوهات لكل درس</p>
+</footer>
+<script src="js/store.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/exam.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/flashcards.js"></script>
+<script src="js/playground.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
