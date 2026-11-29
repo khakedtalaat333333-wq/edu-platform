@@ -19,6 +19,7 @@ const App = {
     document.getElementById('themeBtn').textContent = saved === 'dark' ? '☀️' : '🌙';
     const si = document.getElementById('globalSearch');
     si.addEventListener('input', () => this.search(si.value));
+    fetch('data/curated.json').then(r => r.json()).then(d => { window._curated = d; }).catch(() => { window._curated = {}; });
     document.addEventListener('click', e => {
       if (!e.target.closest('#searchResults') && !e.target.closest('#globalSearch'))
         document.getElementById('searchResults').classList.add('hidden');
@@ -95,8 +96,8 @@ const App = {
            ['🃏', 'بطاقات المراجعة', 'بطاقات تقلب تفاعلية من أهم معلومات كل درس'],
            ['🔍', 'بحث شامل', 'ابحث في كل الدروس والمواد لحظيًا من الشريط العلوي'],
            ['💻', 'ساحة كود', 'جرّب كتابة وتشغيل كود جافاسكريبت مباشرة'],
-           ['🏅', 'أوسمة وتحديات', 'افتح أوسمة جديدة كل ما تذاكر وتحل بانتظام']]
-          .map(f => `<div class="card"><h3>${f[0]} ${f[1]}</h3><p class="muted" style="font-size:.85rem;margin-top:6px">${f[2]}</p></div>`).join('')}
+           ['🏅', 'أوسمة وتحديات', 'افتح أوسمة جديدة كل ما تذاكر وتحل بانتظام'],
+           ['🤖', 'مساعد AI متطور', 'PDF من كلامك، ملزمة لكل درس، صفحات أسئلة يضيفها البوت، وشرح لأي درس أو أي سؤال عام']]          .map(f => `<div class="card"><h3>${f[0]} ${f[1]}</h3><p class="muted" style="font-size:.85rem;margin-top:6px">${f[2]}</p></div>`).join('')}
       </div>`;
   },
   async questionOfDay() {
@@ -132,6 +133,11 @@ const App = {
            ['📖', 'امتحان وحدة', 'Exam.pickUnit("' + sid + '")', '40 سؤال من وحدة واحدة']]
           .map(x => `<div class="exam-mode" onclick="${x[2]}"><span class="em-icon">${x[0]}</span><h3>${x[1]}</h3><div class="em-meta"><span>${x[3]}</span></div></div>`).join('')}
       </div>
+      <div class="quiz-actions">
+        <button class="btn" onclick="SubjectVideos('${sid}')">🎬 مكتبة فيديوهات المادة</button>
+        <button class="btn ghost" onclick="Curated.start('${sid}')">⭐ أسئلة مختارة (مُراجعة)</button>
+      </div>
+      <div id="vidLib" class="hidden"></div>
       <div id="unitPick"></div>
       <h2 class="section-title">🔗 مصادر ومكتبة المادة</h2>
       <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
@@ -173,7 +179,9 @@ const App = {
           <div class="quiz-actions" style="margin-bottom:0">
             <button class="btn sm" onclick="AI.lessonSummary('${sid}','${lid}')">🤖 ملخص AI</button>
             <button class="btn sm ghost" onclick="AI.pdf('${sid}','${lid}')">📄 تحميل PDF</button>
+            <button class="btn sm ghost" onclick="AI.worksheet('${sid}','${lid}')">🖨️ ملزمة PDF</button>
             <button class="btn sm ghost" onclick="AI.qCards('${sid}','${lid}')">🃏 بطاقات من الأسئلة</button>
+            <button class="btn sm ghost" onclick="AI.buildQuizPage('${sid}','${lid}')">🤖 صفحة أسئلة من AI</button>
           </div>
         </div>
       </div>
@@ -186,6 +194,32 @@ const App = {
       </div>
       <div id="tab-quiz"></div>
       <div id="tab-cards"></div>`;
+  }
+};
+function SubjectVideos(sid) {
+  const sec = document.getElementById('vidLib');
+  if (!sec.classList.contains('hidden')) { sec.classList.add('hidden'); return; }
+  sec.classList.remove('hidden');
+  App.loadSubject(sid).then(d => {
+    const lessons = d.units.flatMap(u => u.lessons);
+    sec.innerHTML = `<div class="card mt"><h3>🎬 مكتبة فيديوهات المادة — اختار درس وهيتشغل تحت</h3>
+      <div class="grid mt" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr))">
+      ${lessons.map((l, i) => `<button class="btn ghost" onclick="VidLib.play('${sid}',${i})">${i + 1}. ${esc(l.title)}</button>`).join('')}</div>
+      <div id="vidPlayer" class="mt"></div></div>`;
+    sec.scrollIntoView({ behavior: 'smooth' });
+  });
+}
+const VidLib = {
+  async play(sid, i) {
+    const d = await App.loadSubject(sid);
+    const l = d.units.flatMap(u => u.lessons)[i];
+    const v = l.videos.embed[0];
+    document.getElementById('vidPlayer').innerHTML = `<div class="vid">
+      <iframe src="https://www.youtube.com/embed/${v.v}" title="${esc(v.t)}" allowfullscreen loading="lazy"></iframe>
+      <p style="font-weight:700;margin-top:6px">${esc(l.title)} — ${esc(v.t)}</p></div>
+      <div class="quiz-actions"><a class="btn ghost" href="#/lesson/${sid}/${l.id}">📖 افتح الدرس كامل</a>
+      <button class="btn ghost" onclick="AI.handle('لخص ${esc(l.title)}')">🤖 البوت يشرحه ويلخّصه</button></div>`;
+    document.getElementById('vidPlayer').scrollIntoView({ behavior: 'smooth' });
   }
 };
 function LessonTab(btn, name) {
