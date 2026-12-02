@@ -36,13 +36,14 @@ const App = {
     const h = location.hash.slice(2) || '';
     const [view, a, b] = h.split('/');
     document.querySelectorAll('.nav a').forEach(x => x.classList.remove('active'));
-    const navKey = ['exam', 'dashboard', 'flashcards', 'playground'].includes(view) ? view : 'home';
+    const navKey = ['exam', 'dashboard', 'mistakes', 'flashcards', 'playground'].includes(view) ? view : 'home';
     const nav = document.querySelector(`[data-nav="${navKey}"]`);
     if (nav) nav.classList.add('active');
     if (view === 'subject') return this.subject(a);
     if (view === 'lesson') return this.lesson(a, b);
     if (view === 'exam') return Exam.start();
     if (view === 'dashboard') return Dashboard.render();
+    if (view === 'mistakes') return Mistakes.render();
     if (view === 'flashcards') return Flashcards.open();
     if (view === 'playground') return Playground.render();
     return this.home();
@@ -97,6 +98,8 @@ const App = {
            ['🔍', 'بحث شامل', 'ابحث في كل الدروس والمواد لحظيًا من الشريط العلوي'],
            ['💻', 'ساحة كود', 'جرّب كتابة وتشغيل كود جافاسكريبت مباشرة'],
            ['🏅', 'أوسمة وتحديات', 'افتح أوسمة جديدة كل ما تذاكر وتحل بانتظام'],
+           ['🔁', 'مراجعة أخطائك', 'كل غلطة بتتحفظ وتراجعها لحد ما تجاوب عليها صح'],
+           ['📶', 'يعمل أوفلاين', 'ثبّته كتطبيق على موبايلك وذاكر من غير إنترنت'],
            ['🤖', 'مساعد AI متطور', 'PDF من كلامك، ملزمة لكل درس، صفحات أسئلة يضيفها البوت، وشرح لأي درس أو أي سؤال عام']]          .map(f => `<div class="card"><h3>${f[0]} ${f[1]}</h3><p class="muted" style="font-size:.85rem;margin-top:6px">${f[2]}</p></div>`).join('')}
       </div>`;
   },

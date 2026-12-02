@@ -13,10 +13,30 @@ const Store = {
     d.streak = d.streak || 0;
     d.lastDay = d.lastDay || null;
     d.bookmarks = d.bookmarks || {};
+    d.mistakes = d.mistakes || [];
+    d.goal = d.goal || 20;
     return this.data;
   },
   save() { localStorage.setItem(this.KEY, JSON.stringify(this.data)); },
   today() { return new Date().toISOString().slice(0, 10); },
+  todayCount() {
+    const h = this.data.history.find(x => x.d === this.today());
+    return h ? h.n : 0;
+  },
+  mistakeKey(q) { return q.q + '\u0000' + q.options[q.a]; },
+  addMistake(q) {
+    const key = this.mistakeKey(q);
+    if (!this.data.mistakes.some(m => this.mistakeKey(m) === key)) {
+      this.data.mistakes.unshift({ ...q, t: Date.now() });
+      if (this.data.mistakes.length > 300) this.data.mistakes.pop();
+      this.save();
+    }
+  },
+  removeMistake(q) {
+    const key = this.mistakeKey(q);
+    this.data.mistakes = this.data.mistakes.filter(m => this.mistakeKey(m) !== key);
+    this.save();
+  },
   touchStreak() {
     const t = this.today();
     if (this.data.lastDay === t) return;

@@ -3,7 +3,7 @@ const Quiz = {
   start(questions, opts = {}) {
     this.state = {
       qs: questions, i: 0, correct: 0, answers: [],
-      sid: opts.sid || null, title: opts.title || 'اختبار', timer: opts.timer || null,
+      sid: opts.sid || null, title: opts.title || 'اختبار', timer: opts.timer || null, review: opts.review || false,
       timeLeft: opts.timeLimit || 0, iv: null, onDone: opts.onDone || null,
     };
     if (opts.timeLimit) {
@@ -59,6 +59,8 @@ const Quiz = {
     st.answers[st.i] = j;
     if (isC) st.correct++;
     if (st.sid) Store.record(st.sid, isC);
+    if (!isC && !st.review) Store.addMistake(q);
+    if (isC && st.review) Store.removeMistake(q);
     document.querySelectorAll('.opt').forEach((b, k) => {
       b.disabled = true;
       if (k === q.a) b.classList.add('correct');

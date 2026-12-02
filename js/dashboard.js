@@ -11,8 +11,22 @@ const Dashboard = {
     const maxN = Math.max(1, ...week.map(w => w.n));
     const dayNames = ['أحد', 'إثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'];
     const app = document.getElementById('app');
+    const todayN = Store.todayCount();
+    const goal = Store.data.goal;
+    const goalPct = Math.min(100, Math.round((todayN / goal) * 100));
+    const msCount = Store.data.mistakes.length;
     app.innerHTML = `
       <h2 class="section-title">📊 لوحة تقدمك</h2>
+      <div class="card">
+        <div class="bar-row">
+          <div class="lbl">🎯 هدف اليوم</div>
+          <div class="track"><div class="fillb" style="width:${goalPct}%;background:var(--grad)"></div></div>
+          <span class="muted">${todayN} / ${goal} سؤال ${goalPct >= 100 ? '✅' : ''}</span>
+        </div>
+      </div>
+      ${msCount ? `<a class="card center" href="#/mistakes" style="display:block;text-decoration:none;color:inherit">
+        <b>❌ عندك ${msCount} سؤالًا غلطت فيه</b> — <span class="muted">دوس هنا وراجعهم 👈</span>
+      </a>` : ''}
       <div class="dash-grid">
         <div class="stat"><b>${d.answered}</b><span>سؤال تم حله</span></div>
         <div class="stat"><b>${acc}%</b><span>نسبة الإجابات الصحيحة</span></div>

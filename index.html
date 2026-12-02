@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>بكالوريا مصر — منصة الصف الثاني الثانوي</title>
 <meta name="description" content="منصة تعليمية متكاملة لطلاب الصف الثاني الثانوي بنظام البكالوريا المصرية: العربية، الإنجليزية، التاريخ الوطني، البرمجة والذكاء الاصطناعي — شرح لكل درس، فيديوهات يوتيوب، بنك أسئلة ضخم، وامتحانات شاملة.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+<meta name="theme-color" content="#0b1220">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/images/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/images/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -22,6 +25,7 @@
   <nav class="nav">
     <a href="#/" data-nav="home">الرئيسية</a>
     <a href="#/exam" data-nav="exam">الامتحانات</a>
+    <a href="#/mistakes" data-nav="mistakes">أغلاطي</a>
     <a href="#/dashboard" data-nav="dashboard">تقدمي</a>
     <a href="#/flashcards" data-nav="flashcards">بطاقات</a>
     <a href="#/playground" data-nav="playground">ساحة الكود</a>
@@ -35,17 +39,23 @@
   <p class="footer-links">
     <a href="#/">الرئيسية</a> • <a href="#/exam">الامتحانات</a> • <a href="#/dashboard">تقدمي</a> • <a href="#/flashcards">بطاقات المراجعة</a>
   </p>
-  <p class="footer-stats">31,360 سؤال • 98 درسًا • 4 مواد • مساعد AI متطور (PDF وملزمات وصفحات أسئلة) • منهج البكالوريا الرسمي</p>
+  <p class="footer-stats">7,173 سؤالًا فريدًا • 98 درسًا • 4 مواد • مساعد AI متطور (PDF وملزمات وصفحات أسئلة) • منهج البكالوريا الرسمي</p>
   <p class="footer-note">العربية • الإنجليزية • التاريخ الوطني • البرمجة والذكاء الاصطناعي</p>
 </footer>
 <script src="js/store.js"></script>
 <script src="js/quiz.js"></script>
 <script src="js/exam.js"></script>
 <script src="js/dashboard.js"></script>
+<script src="js/mistakes.js"></script>
 <script src="js/flashcards.js"></script>
 <script src="js/playground.js"></script>
 <script src="js/curated.js"></script>
 <script src="js/ai.js"></script>
 <script src="js/app.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+</script>
 </body>
 </html>
