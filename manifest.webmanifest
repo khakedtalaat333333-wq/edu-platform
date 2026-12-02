@@ -1,0 +1,17 @@
+{
+  "name": "بكالوريا مصر — الصف الثاني الثانوي",
+  "short_name": "بكالوريا مصر",
+  "description": "منصة تعليمية للصف الثاني الثانوي بنظام البكالوريا المصرية: شرح، فيديوهات، بنك أسئلة، وامتحانات.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1220",
+  "theme_color": "#0b1220",
+  "icons": [
+    { "src": "assets/images/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "assets/images/icon-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
